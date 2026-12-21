@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Largiemore Hogmanay Puzzles</title>
+<meta name="description" content="Three New Year's Day puzzles from Largiemore: a word guess, a connections grid and a strands search.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1f3d66; --sand:#f6efe1; --paper:#fffdf8; --ink:#1b2430; --muted:#6b7480;
+    --line:#d9d1c0; --teal:#2b7a78;
+    --w-c:#4e8a5b; --w-p:#cfa53a; --w-a:#7b8089;
+    --g0:#f2d36b; --g1:#a6c766; --g2:#9fc5ea; --g3:#bb9bd8;
+    --s-theme:#9fd4e8; --s-span:#f3c94f; --s-sel:#c9d6de;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  header{background:var(--navy);color:#fff;text-align:center;padding:34px 16px 26px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;
+    background:radial-gradient(circle at 12px -6px, transparent 14px, var(--sand) 15px) repeat-x;background-size:24px 18px}
+  header .boat{font-size:30px;display:block;margin-bottom:6px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(26px,7vw,40px);margin:0;letter-spacing:.3px;line-height:1.1}
+  header p{margin:10px 0 0;opacity:.85;font-size:15px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(246,239,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px}
+  nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+  nav a:hover{background:#ebe1cc}
+  main{max-width:540px;margin:0 auto;padding:10px 14px 40px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:22px 0;padding:22px 16px 24px;scroll-margin-top:60px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:26px;margin:0;text-align:center;color:var(--navy)}
+  .sub{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 18px}
+  .status{min-height:22px;text-align:center;font-weight:600;margin-top:14px;color:var(--navy)}
+  button{font:inherit;cursor:pointer}
+  .pill{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px}
+  .pill.dark{background:var(--ink);color:#fff}
+  .pill:disabled{opacity:.35;cursor:default}
+  .row-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;font-size:15px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+
+  /* Wordle */
+  .wgrid{display:grid;grid-template-rows:repeat(6,1fr);gap:6px;width:min(300px,78vw);margin:0 auto}
+  .wrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .wrow.shake{animation:shake .4s}
+  .tile{aspect-ratio:1;border:2px solid #d3d6da;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(22px,7vw,30px);text-transform:uppercase;background:#fff;user-select:none}
+  .tile.filled{border-color:#878a8c;animation:pop .1s}
+  .tile.c,.tile.p,.tile.a{color:#fff;border-color:transparent}
+  .tile.c{background:var(--w-c)} .tile.p{background:var(--w-p)} .tile.a{background:var(--w-a)}
+  .tile.flip{animation:flip .45s ease}
+  .kb{margin-top:18px;user-select:none}
+  .kbr{display:flex;justify-content:center;gap:5px;margin:0 0 6px}
+  .key{flex:1;max-width:42px;height:54px;border:0;border-radius:5px;background:#dfe2e5;font-weight:700;font-size:14px;color:var(--ink);padding:0;touch-action:manipulation}
+  .key.wide{max-width:66px;flex:1.5;font-size:12px}
+  .key.c{background:var(--w-c);color:#fff}.key.p{background:var(--w-p);color:#fff}.key.a{background:var(--w-a);color:#fff}
+
+  /* Connections */
+  .cboard{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .ctile{aspect-ratio:1.25;border:0;border-radius:8px;background:#ece6d8;color:var(--ink);font-weight:800;font-size:clamp(11px,3.5vw,15px);text-transform:uppercase;padding:2px;display:flex;align-items:center;justify-content:center;text-align:center;word-break:break-word;transition:transform .1s,background .15s;touch-action:manipulation;user-select:none}
+  .ctile.sel{background:#5a594e;color:#fff}
+  .ctile:active{transform:scale(.96)}
+  .ctile.shake{animation:shake .4s}
+  .cgroup{grid-column:1 / -1;border-radius:8px;padding:12px 8px;text-align:center;animation:pop .25s}
+  .cgroup b{display:block;text-transform:uppercase;font-size:15px;letter-spacing:.3px}
+  .cgroup span{display:block;text-transform:uppercase;font-size:14px;margin-top:3px}
+  .cgroup small{display:block;font-size:12.5px;margin-top:5px;opacity:.8}
+  .g0{background:var(--g0)}.g1{background:var(--g1)}.g2{background:var(--g2)}.g3{background:var(--g3)}
+  .mistakes{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:14px;font-size:14px;color:var(--muted)}
+  .dot{width:13px;height:13px;border-radius:50%;background:#5a594e;transition:opacity .3s}
+  .dot.used{opacity:.15}
+
+  /* Strands */
+  .theme{background:var(--s-theme);border-radius:10px;text-align:center;padding:10px;width:min(360px,100%);margin:0 auto 10px}
+  .theme small{display:block;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.6px}
+  .theme b{font-size:20px;font-family:Georgia,serif}
+  .sword{text-align:center;font-weight:800;font-size:22px;min-height:30px;letter-spacing:1px;color:var(--navy)}
+  .sboard{position:relative;width:min(340px,88vw);aspect-ratio:7/8;margin:6px auto 0;touch-action:none;user-select:none;-webkit-user-select:none}
+  .sboard svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .scells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr))}
+  .scell{display:flex;align-items:center;justify-content:center;pointer-events:none;min-height:0;overflow:visible}
+  .scell span{width:80%;height:80%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(16px,5.2vw,22px);transition:background .15s}
+  .scell.sel span{background:var(--s-sel)}
+  .scell.found span{background:var(--s-theme)}
+  .scell.span span{background:var(--s-span)}
+  .scell.hint span{outline:2.5px dashed var(--navy);outline-offset:-2px}
+  .sfound{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+
+  .final{text-align:center}
+  .final p{color:var(--muted);margin:6px 0 16px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
+  footer button{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px}
+
+  @keyframes pop{0%{transform:scale(.9)}100%{transform:scale(1)}}
+  @keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="boat" aria-hidden="true">⛵</span>
+  <h1>Largiemore Hogmanay Puzzles</h1>
+  <p>Happy New Year! Three puzzles to start 2027.</p>
+</header>
+<nav>
+  <a href="#wordle">Wordle</a><a href="#connections">Connections</a><a href="#strands">Strands</a>
+</nav>
+<main>
+  <section id="wordle">
+    <h2>Wordle</h2>
+    <p class="sub">Guess the five-letter word in six tries.</p>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="status" id="wstatus"></div>
+    <div class="kb" id="kb"></div>
+  </section>
+
+  <section id="connections">
+    <h2>Connections</h2>
+    <p class="sub">Make four groups of four.</p>
+    <div class="cboard" id="cboard"></div>
+    <div class="mistakes" id="mistakes"></div>
+    <div class="status" id="cstatus"></div>
+    <div class="row-btns" id="cbtns">
+      <button class="pill" id="cshuffle">Shuffle</button>
+      <button class="pill" id="cdesel">Deselect all</button>
+      <button class="pill dark" id="csubmit">Submit</button>
+    </div>
+  </section>
+
+  <section id="strands">
+    <h2>Strands</h2>
+    <p class="sub">Find the theme words. Drag or tap letters, then tap the last letter again to submit.</p>
+    <div class="theme"><small>Today's theme</small><b id="stheme"></b></div>
+    <div class="sword" id="sword"></div>
+    <div class="sboard" id="sboard">
+      <svg id="slines" viewBox="0 0 7 8" preserveAspectRatio="none"></svg>
+      <div class="scells" id="scells"></div>
+    </div>
+    <div class="sfound" id="sfound"></div>
+    <div class="status" id="sstatus"></div>
+    <div class="row-btns"><button class="pill" id="shint">Hint</button></div>
+  </section>
+
+  <section class="final">
+    <h2>Your results</h2>
+    <p>Copy your results to share with everyone.</p>
+    <button class="pill dark" id="share">Share results</button>
+  </section>
+</main>
+<footer>
+  Happy Hogmanay from Largiemore 🎉<br>
+  <button id="reset">Start all puzzles again</button>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const D = JSON.parse(decodeURIComponent(escape(atob("eyJ3b3JkbGUiOiAiVElEQUwiLCAiZ3JvdXBzIjogW3sibGFiZWwiOiAiU2VhbCBpdCB1cCIsICJ3b3JkcyI6IFsiU0VBTCIsICJDTE9TRSIsICJTSFVUIiwgIkNPVkVSIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIkNvbmRpdGlvbmluZyB3b29kIiwgIndvcmRzIjogWyJTQU5EIiwgIlBPTElTSCIsICJCVUZGIiwgIlBMQU5FIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIlNvdW5kcyBsaWtlIHRoaW5ncyBpbiB0aGUgYmF5IiwgIndvcmRzIjogWyJQRUVSIiwgIkZBSVJZIiwgIkFVR0hU4oCZUiIsICJCT1kiXSwgIm5vdGUiOiAiUGllciwgb3R0ZXIsIGZlcnJ5LCBidW95In0sIHsibGFiZWwiOiAiUGFydHMgb2YgbG9jYWwgZWF0ZXJpZXMiLCAid29yZHMiOiBbIldFU1QiLCAiUE9SVCIsICJSRUQiLCAiRllORSJdLCAibm90ZSI6ICIifV0sICJzdHJhbmRzIjogeyJ0aGVtZSI6ICJTdW1tZXIgZnVuISIsICJyb3dzIjogWyJDSUxOSUFDIiwgIkhFSU9EQ08iLCAiU0RGRVRSQiIsICJSQUdBVFlPIiwgIlRFRlNUQUEiLCAiVVJPV1NUVyIsICJER0FHVE9FIiwgIk9HTEVZTEwiXSwgIndvcmRzIjogW3sidyI6ICJXRUxMWVRPU1MiLCAicGF0aCI6IFtbNSwgNl0sIFs2LCA2XSwgWzcsIDZdLCBbNywgNV0sIFs3LCA0XSwgWzYsIDRdLCBbNiwgNV0sIFs1LCA0XSwgWzQsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJTQUZFVFlCT0FUIiwgInBhdGgiOiBbWzIsIDBdLCBbMywgMV0sIFsyLCAyXSwgWzIsIDNdLCBbMiwgNF0sIFszLCA1XSwgWzIsIDZdLCBbMywgNl0sIFs0LCA1XSwgWzMsIDRdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJUVUdPRldBUiIsICJwYXRoIjogW1s0LCAwXSwgWzUsIDBdLCBbNiwgMV0sIFs1LCAyXSwgWzQsIDJdLCBbNSwgM10sIFs2LCAyXSwgWzUsIDFdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJET0dMRUciLCAicGF0aCI6IFtbNiwgMF0sIFs3LCAwXSwgWzcsIDFdLCBbNywgMl0sIFs3LCAzXSwgWzYsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJBQ0NPUkRJT04iLCAicGF0aCI6IFtbMCwgNV0sIFswLCA2XSwgWzEsIDVdLCBbMSwgNl0sIFsyLCA1XSwgWzEsIDRdLCBbMCwgNF0sIFsxLCAzXSwgWzAsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJDRUlMSURIIiwgInBhdGgiOiBbWzAsIDBdLCBbMSwgMV0sIFswLCAxXSwgWzAsIDJdLCBbMSwgMl0sIFsyLCAxXSwgWzEsIDBdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJSRUdBVFRBIiwgInBhdGgiOiBbWzMsIDBdLCBbNCwgMV0sIFszLCAyXSwgWzMsIDNdLCBbNCwgNF0sIFs1LCA1XSwgWzQsIDZdXSwgInNwYW4iOiB0cnVlfV19fQ=="))));
+const KEY = "largiemore-hogmanay-2027";
+const $ = id => document.getElementById(id);
+
+let S;
+try{ S = JSON.parse(localStorage.getItem(KEY)) }catch(e){ S = null }
+if(!S || !S.w || !S.c || !S.s) S = {w:{g:[]}, c:{solved:[],mistakes:0,hist:[],order:null,lost:false}, s:{found:[],hints:0,log:[],hint:null}};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+
+let toastT;
+function toast(msg, ms){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"), ms||1600); }
+
+/* ---------------- WORDLE ---------------- */
+const ANS = D.wordle;
+let cur = "";
+const wgrid=$("wgrid"), kb=$("kb");
+const wRows=[];
+for(let r=0;r<6;r++){ const row=document.createElement("div"); row.className="wrow"; const tiles=[];
+  for(let i=0;i<5;i++){ const t=document.createElement("div"); t.className="tile"; row.appendChild(t); tiles.push(t); }
+  wgrid.appendChild(row); wRows.push({row,tiles}); }
+const keyEls={};
+["QWERTYUIOP","ASDFGHJKL","+ZXCVBNM-"].forEach(line=>{
+  const r=document.createElement("div"); r.className="kbr";
+  for(const ch of line){ const b=document.createElement("button"); b.className="key"; b.tabIndex=-1;
+    if(ch==="+"){ b.textContent="ENTER"; b.classList.add("wide"); b.dataset.k="Enter"; }
+    else if(ch==="-"){ b.textContent="⌫"; b.classList.add("wide"); b.dataset.k="Backspace"; b.setAttribute("aria-label","Delete"); }
+    else { b.textContent=ch; b.dataset.k=ch; keyEls[ch]=b; }
+    b.addEventListener("mousedown",e=>e.preventDefault());
+    b.addEventListener("click",()=>wKey(b.dataset.k));
+    r.appendChild(b); }
+  kb.appendChild(r); });
+
+function score(g){
+  const res=Array(5).fill("a"), cnt={};
+  for(let i=0;i<5;i++){ if(g[i]===ANS[i]) res[i]="c"; else cnt[ANS[i]]=(cnt[ANS[i]]||0)+1; }
+  for(let i=0;i<5;i++){ if(res[i]!=="c" && cnt[g[i]]>0){ res[i]="p"; cnt[g[i]]--; } }
+  return res;
+}
+const wDone=()=>S.w.g.includes(ANS)||S.w.g.length>=6;
+const rank={a:1,p:2,c:3};
+function paintKeys(){
+  const best={};
+  S.w.g.forEach(g=>score(g).forEach((s,i)=>{ const L=g[i]; if(!best[L]||rank[s]>rank[best[L]]) best[L]=s; }));
+  for(const L in keyEls){ keyEls[L].classList.remove("c","p","a"); if(best[L]) keyEls[L].classList.add(best[L]); }
+}
+function paintWordle(animRow){
+  wRows.forEach((R,r)=>{
+    const g=S.w.g[r];
+    R.tiles.forEach((t,i)=>{
+      if(g){ const sc=score(g);
+        if(r===animRow){ t.textContent=g[i]; setTimeout(()=>{ t.className="tile flip "+sc[i]; }, i*260); }
+        else { t.textContent=g[i]; t.className="tile "+sc[i]; }
+      } else if(r===S.w.g.length && !wDone()){ t.textContent=cur[i]||""; t.className="tile"+(cur[i]?" filled":""); }
+      else { t.textContent=""; t.className="tile"; }
+    });
+  });
+  const delay = animRow!=null ? 1400 : 0;
+  setTimeout(()=>{ paintKeys(); wStatus(); }, delay);
+}
+function wStatus(){
+  const n=S.w.g.length;
+  if(S.w.g.includes(ANS)) $("wstatus").textContent = ["Genius!","Magnificent!","Impressive!","Splendid!","Great!","Phew!"][n-1] + " Solved in "+n+".";
+  else if(n>=6) $("wstatus").textContent = "The word was "+ANS+".";
+  else $("wstatus").textContent = "";
+}
+function wKey(k){
+  if(wDone()) return;
+  if(k==="Enter"){
+    if(cur.length<5){ const R=wRows[S.w.g.length].row; R.classList.remove("shake"); void R.offsetWidth; R.classList.add("shake"); toast("Not enough letters"); return; }
+    const r=S.w.g.length; S.w.g.push(cur); cur=""; save(); paintWordle(r);
+    if(S.w.g.includes(ANS)) setTimeout(()=>toast("Well done! 🎉"),1400);
+    else if(S.w.g.length>=6) setTimeout(()=>toast(ANS, 2500),1400);
+    return;
+  }
+  if(k==="Backspace"){ cur=cur.slice(0,-1); paintWordle(); return; }
+  if(/^[A-Z]$/.test(k) && cur.length<5){ cur+=k; paintWordle(); }
+}
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey) return;
+  const ae=document.activeElement;
+  if(e.key==="Enter" && ae && ae.tagName==="BUTTON") return;
+  if(e.key==="Enter"||e.key==="Backspace"){ if(!wDone()){ e.preventDefault(); wKey(e.key); } }
+  else if(/^[a-zA-Z]$/.test(e.key)) wKey(e.key.toUpperCase());
+});
+paintWordle();
+
+/* ---------------- CONNECTIONS ---------------- */
+const G = D.groups; // [{label, words:[4], note}]
+const allWords = G.flatMap(g=>g.words);
+const groupOf = w => G.findIndex(g=>g.words.includes(w));
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+if(!S.c.order || S.c.order.length!==16) { S.c.order = shuffle(allWords.slice()); save(); }
+let csel = [];
+const cDone=()=>S.c.solved.length===4;
+function paintConn(){
+  const b=$("cboard"); b.innerHTML="";
+  S.c.solved.forEach(gi=>{
+    const g=G[gi], d=document.createElement("div"); d.className="cgroup g"+gi;
+    d.innerHTML="<b></b><span></span>"+(g.note?"<small></small>":"");
+    d.querySelector("b").textContent=g.label; d.querySelector("span").textContent=g.words.join(", ");
+    if(g.note) d.querySelector("small").textContent=g.note;
+    b.appendChild(d);
+  });
+  S.c.order.filter(w=>!S.c.solved.includes(groupOf(w))).forEach(w=>{
+    const t=document.createElement("button"); t.className="ctile"+(csel.includes(w)?" sel":""); t.textContent=w; t.dataset.w=w;
+    t.addEventListener("click",()=>{ if(cDone()) return;
+      if(csel.includes(w)) csel=csel.filter(x=>x!==w); else if(csel.length<4) csel.push(w);
+      paintConn(); });
+    b.appendChild(t);
+  });
+  const m=$("mistakes"); m.innerHTML="";
+  if(!cDone()){ m.append("Mistakes remaining:"); for(let i=0;i<4;i++){ const d=document.createElement("span"); d.className="dot"+(i>=4-S.c.mistakes?" used":""); m.appendChild(d);} }
+  $("cbtns").style.display = cDone() ? "none" : "flex";
+  $("csubmit").disabled = csel.length!==4; $("cdesel").disabled = csel.length===0;
+  $("cstatus").textContent = !cDone() ? "" : S.c.lost ? "Next time! Here are the groups." : (S.c.mistakes===0 ? "Perfect! 🎉" : "Solved with "+S.c.mistakes+" mistake"+(S.c.mistakes===1?"":"s")+".");
+}
+$("cshuffle").onclick=()=>{ shuffle(S.c.order); save(); paintConn(); };
+$("cdesel").onclick=()=>{ csel=[]; paintConn(); };
+$("csubmit").onclick=()=>{
+  if(csel.length!==4||cDone()) return;
+  const key=csel.slice().sort().join("|");
+  if(S.c.hist.some(h=>h.key===key)){ toast("Already guessed!"); return; }
+  const gs=csel.map(groupOf);
+  S.c.hist.push({key, g:gs});
+  const counts={}; gs.forEach(x=>counts[x]=(counts[x]||0)+1);
+  const max=Math.max(...Object.values(counts));
+  if(max===4){
+    S.c.solved.push(gs[0]); csel=[];
+  } else {
+    S.c.mistakes++;
+    document.querySelectorAll(".ctile.sel").forEach(t=>{ t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake"); });
+    toast(max===3 ? "One away…" : (S.c.mistakes>=4 ? "Out of guesses" : "Not quite"));
+    if(S.c.mistakes>=4){ S.c.lost=true; csel=[]; G.forEach((g,i)=>{ if(!S.c.solved.includes(i)) S.c.solved.push(i); }); }
+    save(); setTimeout(paintConn, S.c.mistakes>=4?900:450); return;
+  }
+  save(); paintConn();
+};
+paintConn();
+
+/* ---------------- STRANDS ---------------- */
+const SG = D.strands; // {theme, rows:[...], words:[{w, path:[[r,c]], span}]}
+const W=7, H=8;
+$("stheme").textContent = SG.theme;
+const cellEls=[];
+const scells=$("scells");
+for(let r=0;r<H;r++) for(let c=0;c<W;c++){
+  const d=document.createElement("div"); d.className="scell"; const s=document.createElement("span"); s.textContent=SG.rows[r][c]; d.appendChild(s); scells.appendChild(d); cellEls.push(d);
+}
+const id=(r,c)=>r*W+c;
+const wordCells = SG.words.map(x=>x.path.map(p=>id(p[0],p[1])));
+const usedCells = ()=>{ const u=new Set(); S.s.found.forEach(i=>wordCells[i].forEach(c=>u.add(c))); return u; };
+let ssel=[], dragging=false, moved=false, pendingSubmit=false;
+const adj=(a,b)=>{ const dr=Math.abs(Math.floor(a/W)-Math.floor(b/W)), dc=Math.abs(a%W-b%W); return a!==b && dr<=1 && dc<=1; };
+function line(path, color, width){
+  if(path.length<2) return "";
+  const pts=path.map(i=>((i%W)+.5)+","+(Math.floor(i/W)+.5)).join(" ");
+  return '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function paintStrands(){
+  const u=usedCells();
+  cellEls.forEach((el,i)=>{ el.className="scell"; });
+  let svg="";
+  S.s.found.forEach(wi=>{ const span=SG.words[wi].span; wordCells[wi].forEach(c=>cellEls[c].classList.add(span?"span":"found")); svg+=line(wordCells[wi], span?"#f3c94f":"#9fd4e8", .22); });
+  if(S.s.hint!=null && !S.s.found.includes(S.s.hint)) wordCells[S.s.hint].forEach(c=>cellEls[c].classList.add("hint"));
+  ssel.forEach(c=>cellEls[c].classList.add("sel"));
+  svg+=line(ssel,"#c9d6de",.22);
+  $("slines").innerHTML=svg;
+  $("sword").textContent = ssel.map(c=>SG.rows[Math.floor(c/W)][c%W]).join("");
+  const n=S.s.found.length, tot=SG.words.length;
+  $("sfound").textContent = n+" of "+tot+" theme words found.";
+  const done = n===tot;
+  $("sstatus").textContent = done ? "Brilliant, you found them all! 🎉" : "";
+  $("shint").style.display = done ? "none" : "";
+}
+function cellAt(e){
+  const r=$("sboard").getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*W, y=(e.clientY-r.top)/r.height*H;
+  const c=Math.floor(x), rr=Math.floor(y);
+  if(c<0||c>=W||rr<0||rr>=H) return null;
+  const dx=x-(c+.5), dy=y-(rr+.5);
+  if(Math.hypot(dx,dy)>.45) return null;
+  return id(rr,c);
+}
+function submitStrand(){
+  const word=ssel.map(c=>SG.rows[Math.floor(c/W)][c%W]).join("");
+  const key=ssel.join(",");
+  const wi=SG.words.findIndex((x,i)=>!S.s.found.includes(i) && wordCells[i].join(",")===key);
+  if(wi>=0){
+    S.s.found.push(wi); S.s.log.push(SG.words[wi].span?"s":"t");
+    if(S.s.hint===wi) S.s.hint=null;
+    toast(SG.words[wi].span ? "SPANGRAM! 🎉" : "Found "+word+"!");
+    save();
+  } else if(ssel.length<4) toast("Too short");
+  else if(SG.words.some((x,i)=>S.s.found.includes(i) && wordCells[i].join(",")===key)) toast("Already found");
+  else toast("Not a theme word");
+  ssel=[]; paintStrands();
+}
+const board=$("sboard");
+board.addEventListener("pointerdown",e=>{
+  if(S.s.found.length===SG.words.length) return;
+  const c=cellAt(e); if(c==null) return;
+  if(usedCells().has(c)) return;
+  e.preventDefault(); board.setPointerCapture(e.pointerId);
+  dragging=true; moved=false; pendingSubmit=false;
+  const last=ssel[ssel.length-1];
+  if(ssel.length && c===last) pendingSubmit=true;
+  else if(ssel.length && adj(last,c) && !ssel.includes(c)) ssel.push(c);
+  else if(ssel.includes(c)) ssel=ssel.slice(0,ssel.indexOf(c)+1);
+  else ssel=[c];
+  paintStrands();
+});
+board.addEventListener("pointermove",e=>{
+  if(!dragging) return;
+  const c=cellAt(e); if(c==null) return;
+  const last=ssel[ssel.length-1];
+  if(c===last) return;
+  if(ssel.length>1 && c===ssel[ssel.length-2]){ ssel.pop(); moved=true; pendingSubmit=false; paintStrands(); return; }
+  if(adj(last,c) && !ssel.includes(c) && !usedCells().has(c)){ ssel.push(c); moved=true; pendingSubmit=false; paintStrands(); }
+});
+function endDrag(){
+  if(!dragging) return; dragging=false;
+  if((moved && ssel.length>1) || pendingSubmit) submitStrand();
+  pendingSubmit=false;
+}
+board.addEventListener("pointerup",endDrag);
+board.addEventListener("pointercancel",()=>{ dragging=false; });
+$("shint").onclick=()=>{
+  if(S.s.hint!=null && !S.s.found.includes(S.s.hint)){ toast("Find the outlined word first"); return; }
+  const left=SG.words.map((x,i)=>i).filter(i=>!S.s.found.includes(i) && !SG.words[i].span);
+  const pick = left.length ? left[0] : SG.words.findIndex((x,i)=>!S.s.found.includes(i));
+  if(pick<0) return;
+  S.s.hint=pick; S.s.hints++; S.s.log.push("h"); save(); paintStrands();
+  toast("The letters of a theme word are outlined");
+};
+paintStrands();
+
+/* ---------------- SHARE ---------------- */
+$("share").onclick=()=>{
+  const lines=["Largiemore Hogmanay Puzzles 2027",""];
+  const n=S.w.g.length, won=S.w.g.includes(ANS);
+  lines.push("Wordle "+(won?n:(n>=6?"X":"…"))+"/6");
+  S.w.g.forEach(g=>lines.push(score(g).map(s=>s==="c"?"🟩":s==="p"?"🟨":"⬛").join("")));
+  lines.push("","Connections");
+  const em=["🟨","🟩","🟦","🟪"];
+  S.c.hist.forEach(h=>lines.push(h.g.map(x=>em[x]).join("")));
+  if(!S.c.hist.length) lines.push("Not started");
+  lines.push("",'Strands "'+SG.theme+'"');
+  const sl=S.s.log.map(x=>x==="s"?"🟡":x==="t"?"🔵":"💡").join("");
+  lines.push(sl || "Not started");
+  const text=lines.join("\n");
+  const done=()=>toast("Results copied. Paste them anywhere!",2200);
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,()=>fallback(text,done)); }
+  else fallback(text,done);
+};
+function fallback(text,done){
+  const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){ alert(text); }
+  ta.remove();
+}
+$("reset").onclick=()=>{ if(confirm("Clear your progress and start all three puzzles again?")){ try{localStorage.removeItem(KEY)}catch(e){} location.reload(); } };
+})();
+</script>
+</body>
+</html>
