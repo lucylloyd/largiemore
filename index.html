@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Largiemore Hogmanay Puzzles</title>
-<meta name="description" content="Three New Year's Day puzzles from Largiemore: a word guess, a connections grid and a strands search.">
+<meta name="description" content="Four New Year's Day puzzles from Largiemore.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
 <style>
   :root{
@@ -23,8 +23,8 @@
   header .boat{font-size:30px;display:block;margin-bottom:6px}
   h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(26px,7vw,40px);margin:0;letter-spacing:.3px;line-height:1.1}
   header p{margin:10px 0 0;opacity:.85;font-size:15px}
-  nav{position:sticky;top:0;z-index:20;background:rgba(246,239,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px}
-  nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(246,239,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:2px;padding:8px 4px;flex-wrap:wrap}
+  nav a{color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 9px;border-radius:999px}
   nav a:hover{background:#ebe1cc}
   main{max-width:540px;margin:0 auto;padding:10px 14px 40px}
   section{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:22px 0;padding:22px 16px 24px;scroll-margin-top:60px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
@@ -83,8 +83,32 @@
   .scell.found span{background:var(--s-theme)}
   .scell.span span{background:var(--s-span)}
   .scell.hint span{outline:2.5px dashed var(--navy);outline-offset:-2px}
+  .scell.pre span{outline:2.5px dashed #c48f0c;outline-offset:-2px;background:#fdf3d4}
   .sfound{text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
 
+  h3{font-family:Georgia,serif;color:var(--navy);font-size:18px;margin:22px 0 8px}
+  .story{font-size:15.5px;line-height:1.5;margin:0}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .card{background:#f4eee2;border-radius:10px;padding:9px 10px;font-size:13.5px;line-height:1.35}
+  .card b{display:block;font-size:15px;color:var(--navy);margin-bottom:2px}
+  .clues{margin:0;padding-left:22px;line-height:1.5;font-size:15px}
+  .clues li{margin-bottom:6px}
+  .hintline{color:var(--muted);font-size:13.5px;margin:0 0 8px}
+  .mgridwrap{overflow-x:auto}
+  .mgrid{border-collapse:collapse;margin:0 auto;user-select:none}
+  .mgrid th{font-size:12px;font-weight:700;color:var(--navy);padding:3px}
+  .mgrid th.col{writing-mode:vertical-rl;transform:rotate(180deg);height:78px;text-align:left;vertical-align:bottom;white-space:nowrap}
+  .mgrid th.row{text-align:right;white-space:nowrap;padding-right:6px}
+  .mgrid td{width:33px;height:33px;border:1px solid #c9c0ad;text-align:center;font-size:17px;font-weight:800;cursor:pointer;background:#fff;padding:0;touch-action:manipulation}
+  .mgrid td.x{color:#b34a3c}
+  .mgrid td.ok{color:#fff;background:var(--w-c)}
+  .mgrid td.bl{border-left:3px solid var(--navy)}
+  .mgrid tr.bt td{border-top:3px solid var(--navy)}
+  .mgrid td.void{border:0;background:none;cursor:default}
+  .accuse{display:flex;flex-direction:column;gap:8px;align-items:center;font-size:16px}
+  .accuse select{font:inherit;font-weight:600;padding:6px 8px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;margin-left:4px}
+  .confession{background:#fdf3d4;border-left:4px solid #c48f0c;border-radius:8px;padding:14px 14px;margin-top:14px;font-size:15px;line-height:1.5}
+  .confession b{display:block;color:var(--navy);margin-bottom:6px}
   .final{text-align:center}
   .final p{color:var(--muted);margin:6px 0 16px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
@@ -100,10 +124,10 @@
 <header>
   <span class="boat" aria-hidden="true">⛵</span>
   <h1>Largiemore Hogmanay Puzzles</h1>
-  <p>Happy New Year! Three puzzles to start 2027.</p>
+  <p>Happy New Year! Four puzzles to start 2027.</p>
 </header>
 <nav>
-  <a href="#wordle">Wordle</a><a href="#connections">Connections</a><a href="#strands">Strands</a>
+  <a href="#wordle">Wordle</a><a href="#connections">Connections</a><a href="#strands">Strands</a><a href="#mystery">Whodunnit</a>
 </nav>
 <main>
   <section id="wordle">
@@ -129,7 +153,7 @@
 
   <section id="strands">
     <h2>Strands</h2>
-    <p class="sub">Find the theme words. Drag or tap letters, then tap the last letter again to submit.</p>
+    <p class="sub">Find the theme words. Drag or tap letters, then tap the last letter again to submit. The dotted letters spell the spangram, the word that sums up the theme and crosses the whole board.</p>
     <div class="theme"><small>Today's theme</small><b id="stheme"></b></div>
     <div class="sword" id="sword"></div>
     <div class="sboard" id="sboard">
@@ -139,6 +163,28 @@
     <div class="sfound" id="sfound"></div>
     <div class="status" id="sstatus"></div>
     <div class="row-btns"><button class="pill" id="shint">Hint</button></div>
+  </section>
+
+  <section id="mystery">
+    <h2>Whodunnit</h2>
+    <p class="sub">The Case of the Missing Pontoon Part</p>
+    <p class="story" id="mstory"></p>
+    <h3>Suspects</h3><div class="cards" id="msus"></div>
+    <h3>Tools</h3><div class="cards" id="mtools"></div>
+    <h3>Places</h3><div class="cards" id="mplaces"></div>
+    <h3>Clues</h3><ol class="clues" id="mclues"></ol>
+    <h3>Your notes</h3>
+    <p class="hintline">Tap a square once for ✗, twice for ✓, and a third time to clear it.</p>
+    <div class="mgridwrap"><table class="mgrid" id="mgrid"></table></div>
+    <h3>Make your accusation</h3>
+    <div class="accuse" id="maccuse">
+      <label>It was <select id="aw"></select></label>
+      <label>with the <select id="at"></select></label>
+      <label>at the <select id="ap"></select></label>
+    </div>
+    <div class="row-btns"><button class="pill dark" id="mgo">Accuse!</button></div>
+    <div class="status" id="mstatus"></div>
+    <div class="confession" id="mconf" hidden></div>
   </section>
 
   <section class="final">
@@ -156,13 +202,14 @@
 <script>
 (function(){
 "use strict";
-const D = JSON.parse(decodeURIComponent(escape(atob("eyJ3b3JkbGUiOiAiVElEQUwiLCAiZ3JvdXBzIjogW3sibGFiZWwiOiAiU2VhbCBpdCB1cCIsICJ3b3JkcyI6IFsiU0VBTCIsICJDTE9TRSIsICJTSFVUIiwgIkNPVkVSIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIkNvbmRpdGlvbmluZyB3b29kIiwgIndvcmRzIjogWyJTQU5EIiwgIlBPTElTSCIsICJCVUZGIiwgIlBMQU5FIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIlNvdW5kcyBsaWtlIHRoaW5ncyBpbiB0aGUgYmF5IiwgIndvcmRzIjogWyJQRUVSIiwgIkZBSVJZIiwgIkFVR0hU4oCZUiIsICJCT1kiXSwgIm5vdGUiOiAiUGllciwgb3R0ZXIsIGZlcnJ5LCBidW95In0sIHsibGFiZWwiOiAiUGFydHMgb2YgbG9jYWwgZWF0ZXJpZXMiLCAid29yZHMiOiBbIldFU1QiLCAiUE9SVCIsICJSRUQiLCAiRllORSJdLCAibm90ZSI6ICIifV0sICJzdHJhbmRzIjogeyJ0aGVtZSI6ICJTdW1tZXIgZnVuISIsICJyb3dzIjogWyJDSUxOSUFDIiwgIkhFSU9EQ08iLCAiU0RGRVRSQiIsICJSQUdBVFlPIiwgIlRFRlNUQUEiLCAiVVJPV1NUVyIsICJER0FHVE9FIiwgIk9HTEVZTEwiXSwgIndvcmRzIjogW3sidyI6ICJXRUxMWVRPU1MiLCAicGF0aCI6IFtbNSwgNl0sIFs2LCA2XSwgWzcsIDZdLCBbNywgNV0sIFs3LCA0XSwgWzYsIDRdLCBbNiwgNV0sIFs1LCA0XSwgWzQsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJTQUZFVFlCT0FUIiwgInBhdGgiOiBbWzIsIDBdLCBbMywgMV0sIFsyLCAyXSwgWzIsIDNdLCBbMiwgNF0sIFszLCA1XSwgWzIsIDZdLCBbMywgNl0sIFs0LCA1XSwgWzMsIDRdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJUVUdPRldBUiIsICJwYXRoIjogW1s0LCAwXSwgWzUsIDBdLCBbNiwgMV0sIFs1LCAyXSwgWzQsIDJdLCBbNSwgM10sIFs2LCAyXSwgWzUsIDFdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJET0dMRUciLCAicGF0aCI6IFtbNiwgMF0sIFs3LCAwXSwgWzcsIDFdLCBbNywgMl0sIFs3LCAzXSwgWzYsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJBQ0NPUkRJT04iLCAicGF0aCI6IFtbMCwgNV0sIFswLCA2XSwgWzEsIDVdLCBbMSwgNl0sIFsyLCA1XSwgWzEsIDRdLCBbMCwgNF0sIFsxLCAzXSwgWzAsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJDRUlMSURIIiwgInBhdGgiOiBbWzAsIDBdLCBbMSwgMV0sIFswLCAxXSwgWzAsIDJdLCBbMSwgMl0sIFsyLCAxXSwgWzEsIDBdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJSRUdBVFRBIiwgInBhdGgiOiBbWzMsIDBdLCBbNCwgMV0sIFszLCAyXSwgWzMsIDNdLCBbNCwgNF0sIFs1LCA1XSwgWzQsIDZdXSwgInNwYW4iOiB0cnVlfV19fQ=="))));
-const KEY = "largiemore-hogmanay-2027";
+const D = JSON.parse(decodeURIComponent(escape(atob("eyJ3b3JkbGUiOiAiVElEQUwiLCAiZ3JvdXBzIjogW3sibGFiZWwiOiAiU2VhbCBpdCB1cCIsICJ3b3JkcyI6IFsiU0VBTCIsICJDTE9TRSIsICJTSFVUIiwgIkNPVkVSIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIkNvbmRpdGlvbmluZyB3b29kIiwgIndvcmRzIjogWyJTQU5EIiwgIlBPTElTSCIsICJCVUZGIiwgIlBMQU5FIl0sICJub3RlIjogIiJ9LCB7ImxhYmVsIjogIlNvdW5kcyBsaWtlIHRoaW5ncyBpbiB0aGUgYmF5IiwgIndvcmRzIjogWyJQRUVSIiwgIkZBSVJZIiwgIkFVR0hU4oCZUiIsICJCT1kiXSwgIm5vdGUiOiAiUGllciwgb3R0ZXIsIGZlcnJ5LCBidW95In0sIHsibGFiZWwiOiAiUGFydHMgb2YgbG9jYWwgZWF0ZXJpZXMiLCAid29yZHMiOiBbIldFU1QiLCAiUE9SVCIsICJSRUQiLCAiRllORSJdLCAibm90ZSI6ICIifV0sICJzdHJhbmRzIjogeyJ0aGVtZSI6ICJTdW1tZXIgZnVuISIsICJyb3dzIjogWyJUQ0VJREhEIiwgIlVHTElSSUciLCAiUk9GQVROSCIsICJTRVdBV1RZIiwgIkFBR0xFVEEiLCAiRENGTFlTTyIsICJJUkNFQU9TIiwgIk9OT1RUWUIiXSwgIndvcmRzIjogW3sidyI6ICJXRUxMWVRPU1MiLCAicGF0aCI6IFtbMywgNF0sIFs0LCA0XSwgWzQsIDNdLCBbNSwgM10sIFs1LCA0XSwgWzQsIDVdLCBbNSwgNl0sIFs1LCA1XSwgWzYsIDZdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJTQUZFVFlCT0FUIiwgInBhdGgiOiBbWzMsIDBdLCBbNCwgMV0sIFs1LCAyXSwgWzYsIDNdLCBbNywgNF0sIFs3LCA1XSwgWzcsIDZdLCBbNiwgNV0sIFs2LCA0XSwgWzcsIDNdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJUVUdPRldBUiIsICJwYXRoIjogW1swLCAwXSwgWzEsIDBdLCBbMSwgMV0sIFsyLCAxXSwgWzIsIDJdLCBbMywgMl0sIFsyLCAzXSwgWzEsIDRdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJESU5HSFkiLCAicGF0aCI6IFtbMCwgNl0sIFsxLCA1XSwgWzIsIDVdLCBbMSwgNl0sIFsyLCA2XSwgWzMsIDZdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJBQ0NPUkRJT04iLCAicGF0aCI6IFtbNCwgMF0sIFs1LCAxXSwgWzYsIDJdLCBbNywgMl0sIFs2LCAxXSwgWzUsIDBdLCBbNiwgMF0sIFs3LCAwXSwgWzcsIDFdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJDRUlMSURIIiwgInBhdGgiOiBbWzAsIDFdLCBbMCwgMl0sIFswLCAzXSwgWzEsIDJdLCBbMSwgM10sIFswLCA0XSwgWzAsIDVdXSwgInNwYW4iOiBmYWxzZX0sIHsidyI6ICJSRUdBVFRBIiwgInBhdGgiOiBbWzIsIDBdLCBbMywgMV0sIFs0LCAyXSwgWzMsIDNdLCBbMiwgNF0sIFszLCA1XSwgWzQsIDZdXSwgInNwYW4iOiB0cnVlfV19LCAibXlzdGVyeSI6IHsic3RvcnkiOiAiVGhlIG5ldyBwb250b29uIGJvYXJkcyBhdCB0aGUgcHViIGhhdmUganVzdCBiZWVuIGRlbGl2ZXJlZCwgYnV0IGEgY3J1Y2lhbCBwYXJ0IGhhcyBnb25lIG1pc3NpbmchIEl04oCZcyBxdWlldCB0aW1lIGF0IE90dGVyIEZlcnJ5IGFuZCBvbmx5IGEgZmV3IHBlb3BsZSBoYXZlIGJlZW4gYXJvdW5kLCBzbyBpdCBtdXN0IGJlIG9uZSBvZiB0aGVzZSBmb3VyLiBFYWNoIHN1c3BlY3QgaGFkIG9uZSB0b29sIGFuZCB3YXMgaW4gb25lIHBsYWNlLiIsICJzdXNwZWN0cyI6IFt7Im5hbWUiOiAiU2VhbXVzIiwgImRlc2MiOiAiVGhlIG15c3RlcmlvdXMgbmV3IHdhaXRlci4gUnVtb3VyIGlzIGhl4oCZcyBleC1zcGVjaWFsIGZvcmNlcy4ifSwgeyJuYW1lIjogIkZlbGljaXR5IiwgImRlc2MiOiAiVGhlIHF1aXJreSBzYXVuYS1nb2VyIGFuZCBrZWVuIHdpbGQgc3dpbW1lci4gTG9jYWxzIGhhdmUgc2VlbiBtb3JlIHRoYW4gdGhleSBiYXJnYWluZWQgZm9yLiJ9LCB7Im5hbWUiOiAiUG9wcHkiLCAiZGVzYyI6ICJMYXJnaWUgbG9jYWwuIFN1cHBvc2VkbHkgb24gaG9saWRheSBpbiBhIGNhYmluLCBidXQgYWx3YXlzIGx1cmtpbmcsIGJpbm9jdWxhcnMgaGVsZCBjbG9zZS4ifSwgeyJuYW1lIjogIk5laWwiLCAiZGVzYyI6ICJUaGUgeWFjaHR5LiBPbiBhIG1vb3JpbmcgYW5kIHRoaW5rcyBoZeKAmXMga2luZyBvZiB0aGUgbG9jaC4ifV0sICJ0b29scyI6IFt7Im5hbWUiOiAic2NyZXdkcml2ZXIiLCAic2hvcnQiOiAiU2NyZXdkcml2ZXIiLCAiZGVzYyI6ICJVc3VhbGx5IHVzZWQgZm9yIGFzc2VtYmxpbmcuIExpZ2h0IGFuZCBlYXN5IHRvIGhpZGUuIn0sIHsibmFtZSI6ICJheGUiLCAic2hvcnQiOiAiQXhlIiwgImRlc2MiOiAiSGFuZHkgZm9yIGdhdGhlcmluZyBmaXJld29vZC4gQnVsa3kuIn0sIHsibmFtZSI6ICJzYXciLCAic2hvcnQiOiAiU2F3IiwgImRlc2MiOiAiTGVhdmVzIGEgdGVsbC10YWxlIHRyYWlsIG9mIHNhd2R1c3QuIn0sIHsibmFtZSI6ICJyb3BlIiwgInNob3J0IjogIlJvcGUiLCAiZGVzYyI6ICJTbGlwcHkgd2hlbiB3ZXQsIG9mdGVuIHNhbHR5LCBjYW4gYmUgaGVhdnksIHNvbWV0aW1lcyB3aXRoIHNlYXdlZWQgc3R1Y2sgdG8gaXQuIn1dLCAicGxhY2VzIjogW3sibmFtZSI6ICJzYW5kIHNwaXQiLCAic2hvcnQiOiAiU2FuZCBzcGl0IiwgImRlc2MiOiAiT3V0IGF0IHRoZSBlbmQgb2YgdGhlIHNwaXQuIFNhbmR5IGFuZCB3aW5kc3dlcHQuIn0sIHsibmFtZSI6ICJiYXIiLCAic2hvcnQiOiAiQmFyIiwgImRlc2MiOiAiUHJvcHBpbmcgdXAgdGhlIGJhciBpbiB0aGUgcHViLiBUaGUgb25seSBwbGFjZSB3aXRoIGEgcm9vZi4ifSwgeyJuYW1lIjogImVzdGF0ZSIsICJzaG9ydCI6ICJFc3RhdGUiLCAiZGVzYyI6ICJXb29kbGFuZCBwYXRocywgcG9wdWxhciB3aXRoIGRvZyB3YWxrZXJzLiJ9LCB7Im5hbWUiOiAicG9udG9vbiIsICJzaG9ydCI6ICJQb250b29uIiwgImRlc2MiOiAiT3V0IG9uIHRoZSB3YXRlciwgd2hlcmUgdGhlIG5ldyBib2FyZHMgYXJlIGdvaW5nLiJ9XSwgImNsdWVzIjogWyJBIHRyYWlsIG9mIHNhd2R1c3QgaGFzIGJlZW4gZm91bmQgYWxvbmcgdGhlIGVkZ2Ugb2YgdGhlIG5ldyBwb250b29uIGJvYXJkcy4iLCAiVHJpc3RhbiBzYXlzIHRoZSB0b29sIGhhbmRlZCBiYWNrIHRvIGhpbSBhY3Jvc3MgdGhlIGJhciB3YXMgc21hbGwgZW5vdWdoIHRvIHNsaXAgaW50byBhIHBvY2tldC4iLCAiUG9wcHkgc3BlbnQgdGhlIGFmdGVybm9vbiB3aXRoIGEgcm9vZiBvdmVyIGhlciBoZWFkLCBiaW5vY3VsYXJzIHRyYWluZWQgb24gZXZlcnlvbmXigJlzIGNvbWluZ3MgYW5kIGdvaW5ncy4iLCAiVGhlIGVzdGF0ZeKAmXMgZ2FtZWtlZXBlciBpcyBhZGFtYW50IHRoYXQgbm9ib2R5IGNhcnJpZWQgYW4gYXhlIHRocm91Z2ggdGhlIHdvb2RzIHRoYXQgZGF5LiIsICJTZWFtdXMgc2NvZmZzIGF0IHRoZSBpZGVhIG9mIHVzaW5nIGEgc2F3OiDigJxJbiBteSBvbGQgbGluZSBvZiB3b3JrLCBhIGdvb2Qga25vdCBkb2VzIHRoZSBqb2Iu4oCdIiwgIk5laWwgc2V0IG9mZiBmb3IgdGhlIENyaW5hbiBDYW5hbCB3aXRoIHNhbmQgc3RpbGwgY2xpbmdpbmcgdG8gaGlzIGRlY2sgc2hvZXMuIl0sICJhbnN3ZXIiOiBbMSwgMiwgM10sICJyZXZlYWxUaXRsZSI6ICJJdCB3YXMgRmVsaWNpdHksIHdpdGggdGhlIHNhdywgb24gdGhlIHBvbnRvb24hIiwgImNvbmZlc3Npb24iOiAi4oCcRmluZSwgaXQgd2FzIG1lISBBIHNoaW55IG5ldyBwb250b29uIHdvdWxkIGhhdmUgYnJvdWdodCBoYWxmIG9mIEFyZ3lsbCB0byBteSBzYXVuYSBkb29yc3RlcC4gRG8geW91IGtub3cgaG93IGhhcmQgaXQgaXMgdG8gZmluZCBhIHBlYWNlZnVsIHNwb3QgZm9yIGEgcHJpdmF0ZSBzd2ltPyBJ4oCZZCBkbyBpdCBhZ2FpbiBmb3IgdGhhdCB2aWV3LuKAnSJ9fQ=="))));
+const KEY = "largiemore-hogmanay-2027-v2";
 const $ = id => document.getElementById(id);
 
 let S;
 try{ S = JSON.parse(localStorage.getItem(KEY)) }catch(e){ S = null }
 if(!S || !S.w || !S.c || !S.s) S = {w:{g:[]}, c:{solved:[],mistakes:0,hist:[],order:null,lost:false}, s:{found:[],hints:0,log:[],hint:null}};
+if(!S.m) S.m = {g:{}, tries:0, solved:false};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
 
 let toastT;
@@ -320,6 +367,8 @@ function paintStrands(){
   let svg="";
   S.s.found.forEach(wi=>{ const span=SG.words[wi].span; wordCells[wi].forEach(c=>cellEls[c].classList.add(span?"span":"found")); svg+=line(wordCells[wi], span?"#f3c94f":"#9fd4e8", .22); });
   if(S.s.hint!=null && !S.s.found.includes(S.s.hint)) wordCells[S.s.hint].forEach(c=>cellEls[c].classList.add("hint"));
+  const spI=SG.words.findIndex(x=>x.span);
+  if(!S.s.found.includes(spI)) wordCells[spI].forEach(c=>cellEls[c].classList.add("pre"));
   ssel.forEach(c=>cellEls[c].classList.add("sel"));
   svg+=line(ssel,"#c9d6de",.22);
   $("slines").innerHTML=svg;
@@ -342,14 +391,15 @@ function cellAt(e){
 function submitStrand(){
   const word=ssel.map(c=>SG.rows[Math.floor(c/W)][c%W]).join("");
   const key=ssel.join(",");
-  const wi=SG.words.findIndex((x,i)=>!S.s.found.includes(i) && wordCells[i].join(",")===key);
+  let wi=SG.words.findIndex((x,i)=>!S.s.found.includes(i) && wordCells[i].join(",")===key);
+  if(wi<0) wi=SG.words.findIndex((x,i)=>!S.s.found.includes(i) && x.w===word);
   if(wi>=0){
     S.s.found.push(wi); S.s.log.push(SG.words[wi].span?"s":"t");
     if(S.s.hint===wi) S.s.hint=null;
     toast(SG.words[wi].span ? "SPANGRAM! 🎉" : "Found "+word+"!");
     save();
   } else if(ssel.length<4) toast("Too short");
-  else if(SG.words.some((x,i)=>S.s.found.includes(i) && wordCells[i].join(",")===key)) toast("Already found");
+  else if(SG.words.some((x,i)=>S.s.found.includes(i) && (wordCells[i].join(",")===key || x.w===word))) toast("Already found");
   else toast("Not a theme word");
   ssel=[]; paintStrands();
 }
@@ -385,12 +435,71 @@ board.addEventListener("pointercancel",()=>{ dragging=false; });
 $("shint").onclick=()=>{
   if(S.s.hint!=null && !S.s.found.includes(S.s.hint)){ toast("Find the outlined word first"); return; }
   const left=SG.words.map((x,i)=>i).filter(i=>!S.s.found.includes(i) && !SG.words[i].span);
-  const pick = left.length ? left[0] : SG.words.findIndex((x,i)=>!S.s.found.includes(i));
-  if(pick<0) return;
+  if(!left.length){ toast("Only the dotted spangram is left!"); return; }
+  const pick = left[0];
   S.s.hint=pick; S.s.hints++; S.s.log.push("h"); save(); paintStrands();
   toast("The letters of a theme word are outlined");
 };
 paintStrands();
+
+/* ---------------- WHODUNNIT ---------------- */
+const M = D.mystery;
+$("mstory").textContent = M.story;
+function cards(el, items){ items.forEach(x=>{ const d=document.createElement("div"); d.className="card"; const b=document.createElement("b"); b.textContent=x.name; d.appendChild(b); d.append(x.desc); el.appendChild(d); }); }
+cards($("msus"),M.suspects); cards($("mtools"),M.tools); cards($("mplaces"),M.places);
+M.clues.forEach(c=>{ const li=document.createElement("li"); li.textContent=c; $("mclues").appendChild(li); });
+const nS=M.suspects.length, nT=M.tools.length, nP=M.places.length;
+function setCell(k,v){ if(v) S.m.g[k]=v; else delete S.m.g[k]; }
+function cellKey(block,r,c){ return block+r+"_"+c; }
+function tapCell(block,r,c){
+  if(S.m.solved) return;
+  const k=cellKey(block,r,c), v=((S.m.g[k]||0)+1)%3;
+  setCell(k,v);
+  if(v===2){ // auto-cross the rest of that row and column in this block
+    const cols = block==="tp" ? nP : nS, rows = block==="ps" ? nP : nT;
+    for(let j=0;j<cols;j++) if(j!==c && !S.m.g[cellKey(block,r,j)]) setCell(cellKey(block,r,j),1);
+    for(let i=0;i<rows;i++) if(i!==r && !S.m.g[cellKey(block,i,c)]) setCell(cellKey(block,i,c),1);
+  }
+  save(); paintGrid();
+}
+function paintGrid(){
+  const t=$("mgrid"); t.innerHTML="";
+  const hr=document.createElement("tr"); hr.appendChild(document.createElement("th"));
+  M.suspects.forEach(x=>{ const th=document.createElement("th"); th.className="col"; th.textContent=x.name; hr.appendChild(th); });
+  M.places.forEach(x=>{ const th=document.createElement("th"); th.className="col"; th.textContent=x.short||x.name; hr.appendChild(th); });
+  t.appendChild(hr);
+  function td(block,r,c,extra){ const d=document.createElement("td"); const v=S.m.g[cellKey(block,r,c)]||0;
+    d.className=(v===1?"x":v===2?"ok":"")+(extra?" "+extra:""); d.textContent=v===1?"✗":v===2?"✓":"";
+    d.addEventListener("click",()=>tapCell(block,r,c)); return d; }
+  M.tools.forEach((x,i)=>{ const tr=document.createElement("tr"); const th=document.createElement("th"); th.className="row"; th.textContent=x.short||x.name; tr.appendChild(th);
+    for(let j=0;j<nS;j++) tr.appendChild(td("ts",i,j));
+    for(let j=0;j<nP;j++) tr.appendChild(td("tp",i,j, j===0?"bl":""));
+    t.appendChild(tr); });
+  M.places.forEach((x,i)=>{ const tr=document.createElement("tr"); if(i===0) tr.className="bt"; const th=document.createElement("th"); th.className="row"; th.textContent=x.short||x.name; tr.appendChild(th);
+    for(let j=0;j<nS;j++) tr.appendChild(td("ps",i,j));
+    for(let j=0;j<nP;j++){ const v=document.createElement("td"); v.className="void"; tr.appendChild(v); }
+    t.appendChild(tr); });
+}
+function fillSel(id, items, ph){ const s=$(id); const o=document.createElement("option"); o.value=""; o.textContent=ph; s.appendChild(o);
+  items.forEach((x,i)=>{ const op=document.createElement("option"); op.value=i; op.textContent=x.name; s.appendChild(op); }); }
+fillSel("aw",M.suspects,"who?"); fillSel("at",M.tools,"what?"); fillSel("ap",M.places,"where?");
+function paintMystery(){
+  paintGrid();
+  if(S.m.solved){
+    $("aw").value=M.answer[0]; $("at").value=M.answer[1]; $("ap").value=M.answer[2];
+    ["aw","at","ap","mgo"].forEach(i=>$(i).disabled=true);
+    $("mstatus").textContent = "Case closed! " + (S.m.tries===1 ? "Solved on your first accusation. 🔍" : "Solved after "+S.m.tries+" accusations.");
+    const c=$("mconf"); c.hidden=false; c.innerHTML="<b></b><span></span>"; c.querySelector("b").textContent=M.revealTitle; c.querySelector("span").textContent=M.confession;
+  }
+}
+$("mgo").onclick=()=>{
+  const a=[$("aw").value,$("at").value,$("ap").value];
+  if(a.some(x=>x==="")){ toast("Choose who, what and where first"); return; }
+  S.m.tries++;
+  if(a.map(Number).join()===M.answer.join()){ S.m.solved=true; save(); toast("Case closed! 🎉",2000); paintMystery(); }
+  else { save(); $("mstatus").textContent="Not quite. The evidence doesn't add up. Check the clues and try again."; toast("Not quite…"); }
+};
+paintMystery();
 
 /* ---------------- SHARE ---------------- */
 $("share").onclick=()=>{
@@ -405,6 +514,8 @@ $("share").onclick=()=>{
   lines.push("",'Strands "'+SG.theme+'"');
   const sl=S.s.log.map(x=>x==="s"?"🟡":x==="t"?"🔵":"💡").join("");
   lines.push(sl || "Not started");
+  lines.push("","Whodunnit");
+  lines.push(S.m.solved ? (S.m.tries===1 ? "🔍 Solved first time!" : "🔍 Solved in "+S.m.tries+" accusations") : (S.m.tries ? "🕵️ Still investigating…" : "Not started"));
   const text=lines.join("\n");
   const done=()=>toast("Results copied. Paste them anywhere!",2200);
   if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done,()=>fallback(text,done)); }
@@ -415,7 +526,7 @@ function fallback(text,done){
   try{ document.execCommand("copy"); done(); }catch(e){ alert(text); }
   ta.remove();
 }
-$("reset").onclick=()=>{ if(confirm("Clear your progress and start all three puzzles again?")){ try{localStorage.removeItem(KEY)}catch(e){} location.reload(); } };
+$("reset").onclick=()=>{ if(confirm("Clear your progress and start all the puzzles again?")){ try{localStorage.removeItem(KEY)}catch(e){} location.reload(); } };
 })();
 </script>
 </body>
